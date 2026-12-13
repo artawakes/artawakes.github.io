@@ -2,8 +2,9 @@
 <html lang="en" style="opacity:1;transition:opacity 380ms cubic-bezier(0.4,0,0.2,1)">
 <head>
 <meta charset="UTF-8">
+<script>if (location.protocol === 'file:') { window.location.replace('http://localhost:3000/LilyPad-v2/'); }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-Native Pilot — TDS</title>
+<title>AI-Native DS · Lilypad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
@@ -264,6 +265,267 @@ html.presenter-mode #presenter-ui { display:flex; }
   background:rgba(79,128,245,0.18); border-color:rgba(79,128,245,0.45);
   color:#4f80f5; cursor:default; pointer-events:none;
 }
+
+/* ── v2 additions ── */
+.cv-row { width:100%; display:flex; align-items:center; gap:10px; padding:10px 16px; border-radius:10px; background:rgba(255,255,255,0.96); border:1px solid rgba(7,16,31,0.09); box-shadow:0 2px 8px rgba(7,16,31,0.08); color:#10141c; font-size:16px; font-weight:700; }
+.cv-row span { margin-left:auto; white-space:nowrap; padding-left:12px; font-size:13px; color:#7a90a8; font-weight:600; letter-spacing:0.04em; }
+.cv-arrow { flex-shrink:0; }
+
+.tint-card { padding:20px; border-radius:14px; background:linear-gradient(170deg,var(--bg2),var(--bg)); border:1px solid var(--line); }
+.tint-card.red { background:linear-gradient(rgba(255,99,50,0.04),rgba(255,99,50,0.04)),linear-gradient(170deg,var(--bg2),var(--bg)); border-color:rgba(255,99,50,0.18); }
+.tint-card.green { background:linear-gradient(rgba(61,186,126,0.05),rgba(61,186,126,0.05)),linear-gradient(170deg,var(--bg2),var(--bg)); border-color:rgba(61,186,126,0.24); }
+.tint-label { font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:10px; }
+.tint-card.red .tint-label { color:var(--red); }
+.tint-card.green .tint-label { color:var(--green); }
+.tint-card p { font-size:14px; color:var(--text-dim); line-height:1.7; }
+.tint-card .quote { font-family:'Hepta Slab',serif; font-size:22px; line-height:1.35; color:var(--text); margin-top:18px; letter-spacing:-0.01em; }
+
+.force-row { display:flex; align-items:center; gap:24px; padding:16px 0; border-bottom:1px solid var(--line); }
+.force-num { font-family:'Hepta Slab',serif; font-size:34px; color:var(--red); flex-shrink:0; width:40px; line-height:1; }
+.force-row strong { font-family:'Hepta Slab',serif; font-weight:400; font-size:21px; line-height:1.25; letter-spacing:-0.01em; color:var(--text); flex:0 0 330px; }
+.force-row > span:last-child { font-size:14px; color:var(--text-dim); line-height:1.6; }
+
+.tt-label { font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin:26px 0 10px; }
+.tt-bar { display:flex; width:100%; height:58px; border-radius:999px; overflow:hidden; border:1px solid var(--line); }
+.tt-bar > div { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font-size:12px; font-weight:600; color:var(--text); padding:0 6px; line-height:1.2; border-right:1px solid rgba(7,16,31,0.35); }
+.tt-bar > div:last-child { border-right:none; }
+
+.pc-row { display:flex; align-items:center; gap:10px; margin-top:26px; }
+.pc-col { flex:1; min-width:0; display:flex; flex-direction:column; align-items:stretch; }
+.pc-arrow { color:var(--faint); font-size:20px; flex-shrink:0; }
+.pc-plus { text-align:center; color:var(--amber); font-weight:700; font-size:16px; line-height:1; margin:6px 0; }
+.pc-node { background:linear-gradient(170deg,var(--bg2),var(--bg)); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+.pc-node h3 { font-family:'Hepta Slab',serif; font-weight:400; font-size:18px; line-height:1.25; }
+.pc-node p { font-size:13px; color:var(--text-dim); line-height:1.5; margin-top:5px; }
+.pc-kicker { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:5px; }
+.pc-main { border:1.5px solid rgba(79,128,245,0.5); box-shadow:0 0 22px rgba(79,128,245,0.18); }
+.pc-ctx { padding:10px 14px; }
+.pc-ctx h3 { font-size:15px; }
+.pc-foot { margin-top:26px; font-size:14px; color:var(--text-dim); line-height:1.7; max-width:980px; }
+.pc-foot strong { color:var(--text); font-weight:600; }
+
+.lp-wrap { position:relative; margin-top:28px; padding-bottom:46px; }
+.lp-row { display:flex; align-items:stretch; gap:10px; position:relative; z-index:1; }
+.lp-node { flex:1; min-width:0; background:linear-gradient(170deg,var(--bg2),var(--bg)); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+.lp-node .tag { margin-bottom:8px; }
+.lp-node h3 { font-family:'Hepta Slab',serif; font-weight:400; font-size:17px; line-height:1.25; }
+.lp-node p { font-size:13px; color:var(--text-dim); line-height:1.5; margin-top:5px; }
+.lp-hot { border:1.5px solid rgba(124,90,245,0.55); box-shadow:0 0 22px rgba(124,90,245,0.18); }
+.lp-arrow { align-self:center; color:var(--faint); font-size:20px; flex-shrink:0; }
+.lp-return { position:absolute; left:9%; right:9%; top:50%; bottom:0; border:1.5px solid rgba(61,186,126,0.55); border-top:none; border-radius:0 0 16px 16px; z-index:0; }
+.lp-return span { position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); background:var(--bg); padding:0 12px; font-size:12px; font-weight:600; letter-spacing:0.06em; color:var(--green); white-space:nowrap; }
+
+.code-card { margin-top:22px; font-family:'SF Mono',ui-monospace,Menlo,monospace; font-size:13px; line-height:1.9; color:var(--text-dim); background:rgba(0,0,0,0.28); border:1px solid var(--line); border-radius:14px; padding:16px 20px; }
+.code-card b { color:var(--accent); font-weight:600; margin-right:8px; }
+.code-head { font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--faint); margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+
+.media { width:100%; max-height:52vh; height:auto; object-fit:cover; border-radius:12px; border:1px solid rgba(255,255,255,0.10); box-shadow:0 18px 48px rgba(0,0,0,0.42); display:block; }
+.stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px 28px; margin-top:22px; }
+
+.role-matrix { width:100%; border-collapse:collapse; margin-top:24px; }
+.role-matrix th { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); text-align:center; padding:0 6px 12px; border-bottom:1px solid var(--line); }
+.role-matrix td { padding:11px 6px; border-bottom:1px solid var(--line); text-align:center; vertical-align:middle; }
+.role-matrix td:first-child { text-align:left; width:30%; }
+.role-matrix td strong { display:block; font-family:'Hepta Slab',serif; font-weight:400; font-size:18px; color:var(--text); }
+.role-matrix td span { font-size:12px; color:var(--text-dim); }
+.role-matrix tr.eng td { background:rgba(61,186,126,0.06); }
+.role-matrix i, .rm-legend i { display:inline-block; width:14px; height:14px; border-radius:50%; vertical-align:middle; }
+.role-matrix i.own, .rm-legend i.own { background:var(--accent); box-shadow:0 0 8px rgba(79,128,245,0.5); }
+.role-matrix i.part, .rm-legend i.part { border:1.5px solid var(--text-dim); }
+.rm-legend { display:flex; align-items:center; gap:22px; margin-top:16px; font-size:12px; color:var(--text-dim); }
+.rm-legend span { display:inline-flex; align-items:center; gap:8px; }
+.rm-legend em { margin-left:auto; font-style:normal; font-family:'Hepta Slab',serif; font-size:17px; color:var(--green); }
+
+.cm-wrap { position:relative; margin-top:30px; padding-bottom:46px; }
+.cm-row { display:flex; align-items:stretch; gap:8px; position:relative; z-index:1; }
+.cm-node { flex:1; min-width:0; background:linear-gradient(170deg,var(--bg2),var(--bg)); border:1px solid var(--line); border-radius:14px; padding:14px 12px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
+.cm-node h3 { font-family:'Hepta Slab',serif; font-weight:400; font-size:16px; line-height:1.25; }
+.cm-node p { font-size:12px; color:var(--text-dim); line-height:1.45; margin-top:5px; }
+.cm-solid { background:linear-gradient(rgba(61,186,126,0.12),rgba(61,186,126,0.12)),linear-gradient(170deg,var(--bg2),var(--bg)); border-color:rgba(61,186,126,0.45); }
+.cm-later { border-style:dashed; opacity:0.8; }
+.cm-soon { font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:4px; }
+.cm-gate { flex:0 0 118px; background:linear-gradient(rgba(245,166,35,0.14),rgba(245,166,35,0.14)),linear-gradient(170deg,var(--bg2),var(--bg)); border-color:rgba(245,166,35,0.5); }
+.cm-gate h3 { color:var(--amber); }
+.cm-arrow { align-self:center; color:var(--faint); font-size:18px; flex-shrink:0; }
+.cm-return { position:absolute; left:20%; right:24%; top:50%; bottom:0; border:1.5px dashed rgba(255,99,50,0.6); border-top:none; border-radius:0 0 14px 14px; z-index:0; }
+.cm-return span { position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); background:var(--bg); padding:0 12px; font-size:12px; font-weight:600; letter-spacing:0.06em; color:var(--red); white-space:nowrap; }
+
+.nn-grid { display:grid; grid-template-columns:1fr 1.15fr 0.8fr; gap:16px; margin-top:26px; }
+.nn-col { border-radius:16px; border:1px solid var(--line); background:linear-gradient(170deg,var(--bg2),var(--bg)); overflow:hidden; }
+.nn-head { font-family:'Hepta Slab',serif; font-size:20px; padding:14px 20px; border-bottom:1px solid var(--line); }
+.nn-col.now .nn-head { color:var(--green); background:rgba(61,186,126,0.08); }
+.nn-col.next .nn-head { color:var(--amber); background:rgba(245,166,35,0.08); }
+.nn-col.later .nn-head { color:var(--text-muted); }
+.nn-col ul { list-style:none; padding:14px 20px 18px; display:flex; flex-direction:column; gap:10px; }
+.nn-col li { font-size:14px; color:var(--text-dim); line-height:1.45; padding-left:16px; position:relative; }
+.nn-col li::before { content:""; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0.6; }
+.nn-col.later li { opacity:0.7; }
+
+
+/* ── v2 contrast pass ── */
+.slide:not(.slide-light) .pc-node, .slide:not(.slide-light) .lp-node, .slide:not(.slide-light) .cm-node, .slide:not(.slide-light) .nn-col, .slide:not(.slide-light) .tint-card { background:linear-gradient(rgba(255,255,255,0.05),rgba(255,255,255,0.05)),linear-gradient(170deg,var(--bg2),var(--bg)); border-color:rgba(143,168,196,0.30); }
+.slide:not(.slide-light) .card { border-color:rgba(143,168,196,0.26); }
+.pc-node p, .lp-node p, .cm-node p, .nn-col li, .tint-card p, .card p, .force-row > span:last-child, .role-matrix td span { color:var(--text-muted); }
+.pc-main { border-color:rgba(79,128,245,0.75) !important; }
+.lp-hot { border-color:rgba(124,90,245,0.8) !important; }
+.cm-solid { background:linear-gradient(rgba(61,186,126,0.18),rgba(61,186,126,0.18)),linear-gradient(170deg,var(--bg2),var(--bg)) !important; border-color:rgba(61,186,126,0.6) !important; }
+.cm-gate { border-color:rgba(245,166,35,0.7) !important; }
+.slide .overline { color:#8fa8c4; }
+.tt-bar { border-color:rgba(143,168,196,0.35); }
+.tt-bar > div { color:#fff; border-right-color:rgba(7,16,31,0.55); }
+.tt-today > div { background:#3b4d6e !important; }
+.pc-arrow, .lp-arrow, .cm-arrow { color:var(--text-muted); }
+.role-matrix i.part, .rm-legend i.part { border-color:var(--text-muted); }
+.role-matrix th, .role-matrix td { border-bottom-color:rgba(143,168,196,0.22); }
+.lp-return { border-color:rgba(61,186,126,0.8); }
+.cm-return { border-color:rgba(255,99,50,0.8); }
+.code-card { background:rgba(0,0,0,0.38); border-color:rgba(143,168,196,0.30); color:var(--text-muted); }
+
+/* ── v2 merged architecture slide ── */
+.ar-wrap { position:relative; margin-top:22px; padding-bottom:40px; }
+.ar-wrap .pc-row { position:relative; z-index:1; }
+.ar-return { position:absolute; left:28%; right:8%; top:50%; bottom:0; border:1.5px solid rgba(61,186,126,0.8); border-top:none; border-radius:0 0 16px 16px; z-index:0; }
+.ar-return span { position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); background:var(--bg); padding:0 12px; font-size:12px; font-weight:600; letter-spacing:0.06em; color:var(--green); white-space:nowrap; }
+.ar-guards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:24px; }
+.ar-guards > div { font-size:13px; line-height:1.55; color:var(--text-muted); padding:12px 16px; border-radius:12px; border:1px solid rgba(143,168,196,0.26); background:rgba(255,255,255,0.03); }
+.ar-guards b { display:block; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:4px; }
+.card p.hq { color:var(--text); font-size:14px; font-style:italic; margin-bottom:4px; }
+
+/* r3: stat tiles, use cases, mocks, before/after, gap plans, bigger now/next */
+.stat-tiles { flex:1; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.stat-tile { border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; background:linear-gradient(rgba(var(--c),0.09),rgba(var(--c),0.09)),linear-gradient(170deg,var(--bg2),var(--bg)); border:1px solid rgba(var(--c),0.28); }
+.st-num { font-family:'Hepta Slab',serif; font-size:clamp(56px,6vw,84px); line-height:1; letter-spacing:-0.03em; color:rgb(var(--c)); }
+.st-label { font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); line-height:1.4; }
+.uc-list { margin-top:22px; border-top:1px solid var(--line); }
+.uc-row { display:grid; grid-template-columns:34% 1fr; gap:24px; align-items:center; padding:16px 18px; border-bottom:1px solid var(--line); }
+.uc-row h3 { font-family:'Hepta Slab',serif; font-size:20px; font-weight:400; }
+.uc-row p { font-size:14px; color:var(--text-muted); margin-top:4px; }
+.uc-row .card-label { margin-bottom:4px; }
+.uc-hot { background:rgba(61,186,126,0.06); border-radius:12px; border-bottom-color:transparent; }
+.uc-flow { font-size:15px; color:var(--text-muted); line-height:1.7; }
+.uc-flow i { font-style:normal; color:var(--faint); margin:0 9px; }
+.mock { border-radius:14px; border:1px solid rgba(143,168,196,0.28); background:rgba(0,0,0,0.30); overflow:hidden; display:flex; flex-direction:column; }
+.mock-bar { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.04); font-size:14px; font-weight:600; color:var(--text); flex-wrap:wrap; }
+.mock-dim { font-family:'SF Mono',ui-monospace,Menlo,monospace; font-size:12px; font-weight:400; color:var(--faint); margin-left:auto; }
+.mock-pill { display:inline-flex; font-size:11px; font-weight:600; letter-spacing:0.04em; padding:3px 9px; border-radius:999px; background:rgba(143,168,196,0.14); color:var(--text-muted); white-space:nowrap; }
+.mock-pill.green { background:rgba(61,186,126,0.16); color:var(--green); }
+.mock-pill.amber { background:rgba(245,166,35,0.16); color:var(--amber); }
+.mock-body { padding:8px 16px 14px; display:flex; flex-direction:column; flex:1; }
+.mk-row { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text-muted); padding:9px 0; border-bottom:1px solid var(--line); }
+.mk-ok { color:var(--green); font-weight:700; width:14px; }
+.mk-wait { color:var(--amber); width:14px; font-size:11px; }
+.mk-later { opacity:0.65; }
+.mk-later .mock-pill { margin-left:auto; }
+.mk-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); }
+.mk-item b { display:block; font-size:14px; font-weight:600; color:var(--text); }
+.mk-item span:not(.mock-pill) { font-size:13px; color:var(--faint); }
+.mk-foot { margin-top:auto; padding-top:12px; font-size:13px; color:var(--text-dim); line-height:1.5; }
+.ba-row { display:flex; align-items:center; gap:16px; margin-top:22px; }
+.ba-frame { flex:1; margin:0; position:relative; height:clamp(150px,28vh,260px); border-radius:12px; overflow:hidden; border:1px dashed rgba(143,168,196,0.35); background:rgba(255,255,255,0.03); }
+.ba-frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; }
+.ba-frame:has(img) { border-style:solid; }
+.ba-frame figcaption { position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--text); background:rgba(7,16,31,0.82); padding:6px 12px 6px 6px; border-radius:999px; }
+.ba-after { border-color:rgba(61,186,126,0.45); }
+.ba-arrow { font-size:24px; color:var(--green); }
+.gap-plan { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:15px; color:var(--text-muted); line-height:1.55; }
+.gap-plan b { display:block; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--green); margin-bottom:4px; }
+.nn-big .nn-head { font-size:24px; padding:16px 24px; }
+.nn-big ul { padding:18px 24px 22px; gap:14px; }
+.nn-big li { font-size:18px; padding-left:20px; }
+.nn-big li::before { top:10px; width:7px; height:7px; }
+
+/* v3 notes pass */
+.amp-quote { flex:1.1; font-family:'Hepta Slab',serif; font-size:clamp(24px,2.6vw,36px); line-height:1.3; letter-spacing:-0.01em; color:var(--text); }
+.symptoms { flex:1.25; display:flex; flex-direction:column; gap:12px; }
+.symptoms > div { padding:22px 24px 22px 44px; background:linear-gradient(170deg,var(--bg2),var(--bg)); border:1px solid var(--line); border-radius:16px; position:relative; }
+.symptoms > div::before { content:""; position:absolute; left:22px; top:50%; margin-top:-4px; width:8px; height:8px; border-radius:50%; background:var(--red); }
+.symptoms b { display:block; font-family:'Hepta Slab',serif; font-weight:400; font-size:clamp(17px,1.75vw,24px); line-height:1.2; color:var(--text); }
+.symptoms span { display:block; font-size:14px; color:var(--text-muted); margin-top:4px; }
+.path-label { font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px; }
+.cp-steps { display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:12px 16px; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.04); font-size:12px; font-weight:600; color:var(--text-muted); }
+.cp-steps span { padding:3px 9px; border-radius:999px; background:rgba(143,168,196,0.12); white-space:nowrap; }
+.cp-steps span.on { background:rgba(79,128,245,0.18); color:var(--accent); }
+.cp-steps span.ok { background:rgba(61,186,126,0.16); color:var(--green); }
+.cp-steps i { font-style:normal; color:var(--faint); }
+.ba-frame { height:clamp(240px,45vh,420px); }
+.ba-frame img { object-fit:cover; object-position:top left; }
+.wl-tiles .card { padding-top:28px; padding-bottom:30px; }
+.wl-tiles .card-label { margin-bottom:14px; }
+.wl-tiles .card h3 { font-size:clamp(17px,1.75vw,24px) !important; line-height:1.2; }
+.tt-today > div.tt-p { background:color-mix(in srgb,#6a4fd8 45%,#1a2338) !important; }
+.tt-today > div.tt-b { background:color-mix(in srgb,#3f6fe0 45%,#1a2338) !important; }
+.tt-today > div.tt-g { background:color-mix(in srgb,#2e9a68 45%,#1a2338) !important; }
+.tt-today > div.tt-l { background:color-mix(in srgb,#3dba7e 45%,#1a2338) !important; }
+.cc-big { display:flex; flex-direction:column; justify-content:space-evenly; font-size:clamp(12px,1.15vw,15px); line-height:1.5; padding:20px 22px 22px; }
+.cc-big > div:not(.code-head) { padding:0; white-space:nowrap; }
+.cc-big > div:not(.code-head) + div { margin-top:1.5em; }
+.hx-card { flex:1; display:flex; flex-direction:column; justify-content:center; padding:22px 26px; }
+.hx-card .card-label { margin-bottom:10px; }
+.hx-card h3 { font-size:clamp(17px,1.75vw,24px) !important; line-height:1.2; }
+.hx-sm { padding:16px 20px; flex:1 1 0 !important; }
+.hx-sm h3 { font-size:clamp(17px,1.75vw,24px) !important; }
+.ds-tiles .card { padding:24px 26px 28px; }
+.ds-tiles .card h3 { margin-top:18px; }
+.ds-tiles .card h3 { font-size:clamp(17px,1.75vw,24px) !important; line-height:1.1; }
+.ds-tiles .card p { font-size:clamp(15px,1.4vw,19px); line-height:1.4; color:var(--text-dim); margin-top:12px; }
+.uc-list { border-top:none !important; display:flex; flex-direction:column; gap:16px; }
+.uc-row { border-bottom:none !important; border-radius:12px; padding:18px 22px !important; background:color-mix(in srgb,var(--c) 7%,transparent); }
+.uc-row h3 { font-size:clamp(17px,1.75vw,24px) !important; line-height:1.2; }
+.uc-flow { font-size:clamp(16px,1.5vw,20px) !important; color:var(--text) !important; line-height:1.5 !important; }
+.uc-flow i { color:var(--c) !important; margin:0 10px !important; }
+.rv-cols { gap:20px; }
+.rv-cols .card { padding:26px 30px 28px; display:flex; flex-direction:column; background:linear-gradient(color-mix(in srgb,var(--c) 6%,transparent),color-mix(in srgb,var(--c) 6%,transparent)),linear-gradient(170deg,var(--bg2),var(--bg)); }
+.rv-cols .card h3 { font-size:clamp(17px,1.75vw,24px) !important; line-height:1.2; margin-top:4px; }
+.rv-list { list-style:none; margin:22px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; flex:1; }
+.rv-list li { font-size:clamp(14px,1.2vw,16px); color:var(--text-dim); color:var(--text); padding-left:30px; position:relative; }
+.rv-list li::before { content:"✓"; position:absolute; left:0; color:var(--c); font-weight:700; }
+.rv-end { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); font-size:clamp(13px,1.1vw,15px); font-weight:600; color:var(--c); }
+.hx-pf { padding:16px 22px; }
+.hx-pf h3 { font-size:clamp(17px,1.75vw,24px) !important; white-space:nowrap; }
+.gp-tiles .card { padding:24px 26px; display:flex; flex-direction:column; }
+.gp-tiles .card h3 { font-size:clamp(17px,1.75vw,24px) !important; line-height:1.2; flex:1; }
+.gp-tiles .gap-plan { margin-top:22px; padding-top:16px; font-size:clamp(14px,1.2vw,16px); color:var(--text-dim); line-height:1.35; }
+.nn-big li { display:flex; align-items:center; gap:16px; padding-left:0 !important; font-size:clamp(18px,1.7vw,22px) !important; color:var(--text) !important; }
+.nn-big ul { gap:14px !important; padding:20px 24px 24px !important; }
+.nn-big .nn-head { font-size:26px !important; }
+.nn-big li::before { display:none !important; }
+.nn-ic { flex:0 0 auto; width:38px; height:38px; border-radius:10px; display:grid; place-items:center; }
+.nn-ic svg { width:20px; height:20px; }
+.nn-col.now .nn-ic { color:var(--green); background:rgba(61,186,126,0.12); }
+.nn-col.next .nn-ic { color:var(--amber); background:rgba(245,166,35,0.12); }
+.pc-node h3 { font-size:clamp(17px,1.75vw,24px) !important; line-height:1.2; }
+.pc-node { padding:18px 12px 20px 14px !important; }
+.pc-node p { white-space:nowrap; letter-spacing:-0.01em; }
+.pc-node .pc-kicker { margin-bottom:9px; }
+.pc-node h3 + p { margin-top:9px; line-height:1.55; }
+.rv-list li:has(.rv-ic) { display:flex; align-items:center; gap:14px; padding-left:0; }
+.rv-list li:has(.rv-ic)::before { display:none; }
+.rv-ic { flex:0 0 auto; width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
+.rv-ic svg { width:18px; height:18px; }
+.uc-who { display:flex; align-items:center; gap:16px; }
+.uc-ic { flex:0 0 auto; width:44px; height:44px; border-radius:11px; display:grid; place-items:center; color:var(--c); background:color-mix(in srgb,var(--c) 16%,transparent); }
+.uc-ic svg { width:22px; height:22px; }
+.hx-attr { margin-top:6px; font-size:11px; color:var(--text-muted); text-align:left; }
+.mock-pill.red { background:rgba(255,99,50,0.16); color:var(--red); }
+.ba-before { border-color:rgba(255,99,50,0.45) !important; }
+.tile-ic { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; margin-bottom:12px; color:var(--c); background:color-mix(in srgb,var(--c) 15%,transparent); }
+.tile-ic svg { width:18px; height:18px; }
+.hx-pf .tile-ic { align-self:flex-start; }
+.gp-tiles .tile-ic { align-self:flex-start; }
+.hx-lab { display:flex; align-items:center; gap:8px; }
+.lab-ic { width:24px; height:24px; border-radius:6px; display:grid; place-items:center; background:color-mix(in srgb,var(--c) 16%,transparent); }
+.lab-ic svg { width:14px; height:14px; }
+.hx-sm { padding-top:8px !important; padding-bottom:8px !important; }
+.hx-sm .card-label { margin-bottom:6px !important; }
+.hx-sm { justify-content:center !important; }
+.hx-sm .tile-ic { margin-bottom:10px; width:40px; height:40px; border-radius:10px; }
+.hx-sm .tile-ic svg { width:22px; height:22px; }
+.ds-top { display:flex; align-items:center; justify-content:space-between; }
+.ds-tiles .tile-ic { width:40px; height:40px; border-radius:10px; }
+.ds-tiles .tile-ic svg { width:22px; height:22px; }
+.pc-kic { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.pc-ic { width:20px !important; height:20px !important; border-radius:5px !important; flex:0 0 auto; }
+.pc-ic svg { width:12px !important; height:12px !important; }
 </style>
 <link rel="stylesheet" href="../shared/nav.css">
 </head>
@@ -287,13 +549,13 @@ html.presenter-mode #presenter-ui { display:flex; }
     </div>
     <!-- LilyPad — expanded (active) -->
     <div class="nav-project" data-project="lilypad" data-state="expanded">
-      <button class="nav-project-pill" data-project="lilypad">AI-Native Pilot</button>
+      <button class="nav-project-pill" data-project="lilypad">AI-Native DS</button>
       <div class="nav-pills">
         <button class="nav-btn active" onclick="goToSection('origin')">Origin</button>
-        <button class="nav-btn" onclick="goToSection('context')">Context</button>
-        <button class="nav-btn" onclick="goToSection('solution')">Solution</button>
-        <button class="nav-btn" onclick="goToSection('progress')">Progress</button>
-        <button class="nav-btn" onclick="goToSection('next')">Next</button>
+        <button class="nav-btn" onclick="goToSection('problem')">Problem</button>
+        <button class="nav-btn" onclick="goToSection('harness')">Harness</button>
+        <button class="nav-btn" onclick="goToSection('collab')">Collaboration</button>
+        <button class="nav-btn" onclick="goToSection('results')">Results</button>
       </div>
     </div>
     <!-- Orders Dashboard — collapsed -->
@@ -320,500 +582,353 @@ html.presenter-mode #presenter-ui { display:flex; }
 <!-- ══ 01 · COVER ══ -->
 <div id="slide-01" class="slide slide-cover slide-light active" data-section="origin" style="flex-direction:row;padding:0!important;">
   <div style="position:absolute;top:10%;right:4%;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(79,128,245,0.16) 0%,transparent 70%);animation:coverGlowPulse 6s ease-in-out infinite;pointer-events:none;z-index:0;"></div>
-  <!-- Left: stack diagram -->
+  <!-- Left: the harness chain -->
   <div style="flex:0 0 44%;display:flex;align-items:center;justify-content:center;padding:72px 24px 48px 72px;position:relative;z-index:1;">
-    <div style="display:flex;flex-direction:column;align-items:center;width:320px;gap:0;">
-      <div style="width:100%;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:10px;background:rgba(255,255,255,0.96);border:1px solid rgba(7,16,31,0.09);box-shadow:0 2px 8px rgba(7,16,31,0.08);color:#10141c;font-size:16px;font-weight:700;">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e0459a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        React Aria
-        <span style="margin-left:auto;font-size:13px;color:#7a90a8;font-weight:600;letter-spacing:0.04em;">WAI-ARIA primitives</span>
-      </div>
-      <svg width="20" height="24" viewBox="0 0 20 24" style="flex-shrink:0;"><line x1="10" y1="0" x2="10" y2="17" stroke="#9aa8bc" stroke-width="1.4"/><polyline points="6,13 10,18 14,13" fill="none" stroke="#9aa8bc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div style="width:100%;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:10px;background:rgba(255,255,255,0.96);border:1px solid rgba(7,16,31,0.09);box-shadow:0 2px 8px rgba(7,16,31,0.08);color:#10141c;font-size:16px;font-weight:700;">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7c5af5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        ids-core
-        <span style="margin-left:auto;font-size:13px;color:#7a90a8;font-weight:600;letter-spacing:0.04em;">a11y + theming</span>
-      </div>
-      <svg width="20" height="24" viewBox="0 0 20 24" style="flex-shrink:0;"><line x1="10" y1="0" x2="10" y2="17" stroke="#9aa8bc" stroke-width="1.4"/><polyline points="6,13 10,18 14,13" fill="none" stroke="#9aa8bc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div style="width:100%;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:10px;background:rgba(61,186,126,0.10);border:1.5px solid rgba(61,186,126,0.4);box-shadow:0 2px 12px rgba(61,186,126,0.14);color:#10141c;font-size:16px;font-weight:700;">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3dba7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        TDS
-        <span style="margin-left:auto;font-size:13px;color:#3dba7e;font-weight:600;letter-spacing:0.04em;">AI-native components</span>
-      </div>
-      <svg width="20" height="24" viewBox="0 0 20 24" style="flex-shrink:0;"><line x1="10" y1="0" x2="10" y2="17" stroke="#9aa8bc" stroke-width="1.4"/><polyline points="6,13 10,18 14,13" fill="none" stroke="#9aa8bc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div style="width:100%;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:10px;background:rgba(79,128,245,0.08);border:1px solid rgba(79,128,245,0.3);color:#10141c;font-size:16px;font-weight:700;">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f80f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        core.md
-        <span style="margin-left:auto;font-size:13px;color:#4f80f5;font-weight:600;letter-spacing:0.04em;">AI-readable contract</span>
-      </div>
+    <div style="display:flex;flex-direction:column;align-items:center;width:400px;gap:0;">
+      <div class="cv-row" style="background:rgba(124,90,245,0.08);border-color:rgba(124,90,245,0.3);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7c5af5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Describe it<span style="color:#7c5af5;">prompt, brief or sketch</span></div>
+      <svg class="cv-arrow" width="20" height="24" viewBox="0 0 20 24"><line x1="10" y1="0" x2="10" y2="17" stroke="#9aa8bc" stroke-width="1.4"/><polyline points="6,13 10,18 14,13" fill="none" stroke="#9aa8bc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="cv-row" style="background:rgba(79,128,245,0.08);border-color:rgba(79,128,245,0.3);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f80f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Lilypad<span style="color:#4f80f5;">rules + checks</span></div>
+      <svg class="cv-arrow" width="20" height="24" viewBox="0 0 20 24"><line x1="10" y1="0" x2="10" y2="17" stroke="#9aa8bc" stroke-width="1.4"/><polyline points="6,13 10,18 14,13" fill="none" stroke="#9aa8bc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="cv-row" style="background:rgba(224,69,154,0.07);border-color:rgba(224,69,154,0.3);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e0459a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Real system code<span style="color:#e0459a;">tokens + components</span></div>
+      <svg class="cv-arrow" width="20" height="24" viewBox="0 0 20 24"><line x1="10" y1="0" x2="10" y2="17" stroke="#9aa8bc" stroke-width="1.4"/><polyline points="6,13 10,18 14,13" fill="none" stroke="#9aa8bc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="cv-row" style="background:rgba(61,186,126,0.10);border:1.5px solid rgba(61,186,126,0.4);box-shadow:0 2px 12px rgba(61,186,126,0.14);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3dba7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Production-ready prototype<span style="color:#3dba7e;">reviewed as a PR</span></div>
     </div>
   </div>
   <!-- Right: title -->
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 56px 0 40px;position:relative;z-index:1;">
-    <div class="cover-chip"><span class="dot"></span>Tooling Design System · Net New</div>
-    <h1 style="font-size:clamp(36px,4.5vw,64px);letter-spacing:-0.04em;">The <span class="grad">AI-Native</span> Pilot</h1>
+    <div class="cover-chip"><span class="dot"></span>AI-Native Design to Code</div>
+    <h1 style="font-size:clamp(36px,5vw,72px);letter-spacing:-0.04em;">Prototyping in<br><span class="grad" style="white-space:nowrap;">production code</span></h1>
     <div class="cover-line"></div>
-    <p class="subtitle" style="max-width:640px;">A component library where every part ships with a contract an AI agent can build from. Fully owned, end to end.</p>
+    <p class="subtitle" style="max-width:640px;">Lilypad is a harness that lets anyone describe a UI and get working, system-true code, built on the real design system and reviewed like any other change.</p>
     <div style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap;">
       <span class="tag">Project Lilypad</span>
-      <span class="tag green">July 2026</span>
+      <span class="tag green">December 2026</span>
     </div>
   </div>
 </div>
 
-<!-- ══ 02 · THE WEEKEND EXPERIMENT ══ -->
+<!-- ══ 05 · WHAT LILYPAD IS ══ -->
+<div class="slide layout-vc" data-section="origin">
+  <div style="width:100%;">
+    <span class="overline green">What Lilypad is</span>
+    <h2>A harness that keeps any agent on-system</h2>
+    <p class="subtitle" style="margin-top:12px;max-width:820px;">Lilypad is the rules, skills and checks an agent follows to build on a real design system. It is not the AI, and it is not the components.</p>
+    <div class="grid-3 wl-tiles" style="margin-top:32px;">
+      <div class="card">
+        <span class="tile-ic" style="--c:var(--green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <div class="card-label" style="color:var(--green);">Primary use</div>
+        <h3>Prototypes in production code</h3>
+      </div>
+      <div class="card">
+        <span class="tile-ic" style="--c:var(--accent2);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+        <div class="card-label" style="color:var(--accent2);">Secondary use</div>
+        <h3>Net-new components</h3>
+      </div>
+      <div class="card">
+        <span class="tile-ic" style="--c:var(--magenta);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></span>
+        <div class="card-label" style="color:var(--magenta);">Agent-agnostic</div>
+        <h3>Bring your own agent</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 02 · ORIGIN ══ -->
 <div class="slide layout-vc" data-section="origin">
   <div style="width:100%;display:flex;gap:48px;align-items:center;">
-    <div style="flex:1;min-width:0;">
-      <span class="overline">Origin</span>
-      <h2>What if I built a design system from scratch, completely with AI, in a weekend?</h2>
-      <p class="subtitle" style="margin-top:16px;max-width:480px;">I used <strong style="color:var(--text);">TinyRoots.ai</strong>, a personal side project, as the test case. Brand, tokens, components, and real pages.</p>
-      <div style="display:flex;gap:28px;margin-top:28px;align-items:stretch;">
-        <div class="stat-callout"><div class="stat-number" style="font-size:clamp(34px,3.4vw,52px);letter-spacing:-0.03em;color:var(--accent);">27</div><div class="stat-label">Components</div></div>
-        <div style="width:1px;background:var(--line);"></div>
-        <div class="stat-callout"><div class="stat-number" style="font-size:clamp(34px,3.4vw,52px);letter-spacing:-0.03em;color:var(--accent2);">12</div><div class="stat-label">Screens</div></div>
-        <div style="width:1px;background:var(--line);"></div>
-        <div class="stat-callout"><div class="stat-number" style="font-size:clamp(34px,3.4vw,52px);letter-spacing:-0.03em;color:var(--green);">2</div><div class="stat-label">AI tools</div></div>
-      </div>
+  <div style="flex:1 1 0;min-width:0;">
+    <span class="overline">Origin</span>
+    <h2>It started as a weekend experiment.</h2>
+    <p class="subtitle" style="margin-top:16px;max-width:680px;">One designer, a throwaway side project (<strong style="color:var(--text);">TinyRoots.app</strong>), an AI agent and no Figma. Spec, tokens, components, then real pages.</p>
+    <div style="display:flex;gap:36px;margin-top:36px;align-items:stretch;">
+      <div class="stat-callout"><div class="stat-number" style="color:var(--accent);">27</div><div class="stat-label">Components</div></div>
+      <div style="width:1px;background:var(--line);"></div>
+      <div class="stat-callout"><div class="stat-number" style="color:var(--accent2);">12</div><div class="stat-label">Screens</div></div>
+      <div style="width:1px;background:var(--line);"></div>
+      <div class="stat-callout"><div class="stat-number" style="color:var(--green);">2</div><div class="stat-label">Months to beta</div></div>
     </div>
-    <div style="flex:1;min-width:0;display:flex;gap:14px;align-items:stretch;">
-      <div style="flex:1;min-width:0;padding:20px;border-radius:14px;background:linear-gradient(rgba(255,99,50,0.04),rgba(255,99,50,0.04)),linear-gradient(170deg,var(--bg2),var(--bg));border:1px solid rgba(255,99,50,0.18);">
-        <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px;">What I expected to find</div>
-        <p style="font-size:14px;color:var(--text-dim);line-height:1.7;">The industry excitement is real, but everyone starts from zero: prompting with no foundation and no contract.</p>
-      </div>
-      <div style="flex:1;min-width:0;padding:20px;border-radius:14px;background:linear-gradient(rgba(61,186,126,0.04),rgba(61,186,126,0.04)),linear-gradient(170deg,var(--bg2),var(--bg));border:1px solid rgba(61,186,126,0.2);">
-        <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px;">What I actually found</div>
-        <p style="font-size:14px;color:var(--text-dim);line-height:1.7;">With a solid foundation, the AI didn't guess. It built correctly. <strong style="color:var(--text);">Construction became review.</strong></p>
-      </div>
-    </div>
+  </div>
+  <div style="flex:0 0 46%;min-width:0;"><img src="images/tinyroots.jpg" alt="The TinyRoots component library page, showing its color tokens" class="media" style="display:block;width:100%;height:auto;max-height:62vh;object-fit:cover;object-position:top left;margin:0;"></div>
   </div>
 </div>
 
-<!-- ══ 03 · FROM EXPERIMENT TO PILOT ══ -->
-<div class="slide layout-vc" data-section="origin">
-  <div style="width:100%;">
-    <span class="overline">How we got here</span>
-    <h2>From a weekend experiment to an approved pilot</h2>
-    <div style="display:flex;gap:0;margin-top:32px;align-items:stretch;position:relative;">
-      <!-- spine -->
-      <div style="position:absolute;top:28px;left:28px;right:28px;height:1.5px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--magenta),var(--green));opacity:0.35;z-index:0;"></div>
-      <!-- Step 1 -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0;position:relative;z-index:1;padding:0 8px;">
-        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--bg2),var(--bg));border:1.5px solid rgba(79,128,245,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(79,128,245,0.15);margin-bottom:18px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
-        <div class="card" style="width:100%;padding:16px;text-align:left;">
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:7px;">Weekend</div>
-          <h3 style="font-size:17px;font-family:'Hepta Slab',serif;font-weight:400;line-height:1.3;letter-spacing:-0.01em;">TinyRoots.ai</h3>
-          <p style="font-size:14px;color:var(--text-dim);margin-top:6px;line-height:1.6;">Proof of concept. 27 components, 12 screens. The cascade worked end to end.</p>
-        </div>
-      </div>
-      <!-- Step 2 -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0;position:relative;z-index:1;padding:0 8px;">
-        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--bg2),var(--bg));border:1.5px solid rgba(124,90,245,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(124,90,245,0.15);margin-bottom:18px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div class="card" style="width:100%;padding:16px;text-align:left;">
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:7px;">Team preso</div>
-          <h3 style="font-size:17px;font-family:'Hepta Slab',serif;font-weight:400;line-height:1.3;letter-spacing:-0.01em;">Showed the team the process</h3>
-          <p style="font-size:14px;color:var(--text-dim);margin-top:6px;line-height:1.6;">Walked the team through TinyRoots live. Validated the direction was worth pursuing inside TDS.</p>
-        </div>
-      </div>
-      <!-- Step 3 -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0;position:relative;z-index:1;padding:0 8px;">
-        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--bg2),var(--bg));border:1.5px solid rgba(197,90,245,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(197,90,245,0.15);margin-bottom:18px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--magenta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        </div>
-        <div class="card" style="width:100%;padding:16px;text-align:left;">
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:7px;">POV doc</div>
-          <h3 style="font-size:17px;font-family:'Hepta Slab',serif;font-weight:400;line-height:1.3;letter-spacing:-0.01em;">Articulated the philosophy</h3>
-          <p style="font-size:14px;color:var(--text-dim);margin-top:6px;line-height:1.6;">Intent, contract, code. The written case that earned Director-level attention.</p>
-        </div>
-      </div>
-      <!-- Step 4 -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0;position:relative;z-index:1;padding:0 8px;">
-        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--bg2),var(--bg));border:1.5px solid rgba(61,186,126,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(61,186,126,0.2);margin-bottom:18px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div class="card" style="width:100%;padding:16px;text-align:left;border-color:rgba(61,186,126,0.3);background:linear-gradient(rgba(61,186,126,0.05),rgba(61,186,126,0.05)),linear-gradient(170deg,var(--bg2),var(--bg));">
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:7px;">Approved ✓</div>
-          <h3 style="font-size:17px;font-family:'Hepta Slab',serif;font-weight:400;line-height:1.3;letter-spacing:-0.01em;">Director + AI Readiness sign-off</h3>
-          <p style="font-size:14px;color:var(--text-dim);margin-top:6px;line-height:1.6;">Two engineers staffed against it: eval layer and doc templates.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ 04 · WHAT THE CODE TAUGHT ME ══ -->
-<div class="slide slide-grid layout-vc" data-section="origin">
-  <div style="width:100%;">
-    <span class="overline">The realization</span>
-    <h2>We're <em>untangling</em><br>the source of truth.</h2>
-    <p class="subtitle" style="margin-top:14px;max-width:600px;">The mock collapsed intent, artifact, and truth into one file. Every handoff was lossy because of it.</p>
-    <div style="display:flex;gap:0;margin-top:28px;align-items:stretch;position:relative;">
-      <!-- Connecting line -->
-      <div style="position:absolute;top:24px;left:16.7%;right:16.7%;height:1.5px;background:linear-gradient(90deg,rgba(124,90,245,0.4),rgba(79,128,245,0.4),rgba(61,186,126,0.4));z-index:0;transform:translateY(-50%);pointer-events:none;"></div>
-      <!-- Intent -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 10px;position:relative;z-index:1;">
-        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bg2),var(--bg));border:1.5px solid rgba(124,90,245,0.4);box-shadow:0 0 14px rgba(124,90,245,0.15);display:flex;align-items:center;justify-content:center;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </div>
-        <div style="text-align:center;">
-          <div style="font-family:'Hepta Slab',serif;font-size:17px;font-weight:400;line-height:1.3;letter-spacing:-0.01em;color:var(--text);margin-bottom:5px;">Intent</div>
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Lo-fi · flows · goals</div>
-          <p style="font-size:14px;color:var(--text-dim);line-height:1.6;max-width:200px;margin-left:auto;margin-right:auto;">What it should be. True by aim.</p>
-        </div>
-      </div>
-      <!-- Contract -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 10px;position:relative;z-index:1;">
-        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bg2),var(--bg));border:1.5px solid rgba(79,128,245,0.45);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(79,128,245,0.2);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <div style="text-align:center;">
-          <div style="font-family:'Hepta Slab',serif;font-size:17px;font-weight:400;line-height:1.3;letter-spacing:-0.01em;color:var(--text);margin-bottom:5px;">Contract</div>
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Tokens · specs · rules · enforced</div>
-          <p style="font-size:14px;color:var(--text-dim);line-height:1.6;max-width:200px;margin-left:auto;margin-right:auto;">Intent made precise enough that code can't drift from it. Agents build from this.</p>
-        </div>
-        </div>
-      <!-- Code -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 10px;position:relative;z-index:1;">
-        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bg2),var(--bg));border:1.5px solid rgba(61,186,126,0.4);box-shadow:0 0 14px rgba(61,186,126,0.15);display:flex;align-items:center;justify-content:center;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <div style="text-align:center;">
-          <div style="font-family:'Hepta Slab',serif;font-size:17px;font-weight:400;line-height:1.3;letter-spacing:-0.01em;color:var(--text);margin-bottom:5px;">Code <span style="font-size:13px;color:var(--green);">★</span></div>
-          <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">The real truth · what ships</div>
-          <p style="font-size:14px;color:var(--text-dim);line-height:1.6;max-width:200px;margin-left:auto;margin-right:auto;">True by existence. One token change cascades everywhere.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ 05 · WHAT THIS IS ══ -->
-<div class="slide layout-vc" data-section="context">
-  <div style="width:100%;">
-    <span class="overline">What this is</span>
-    <h2>Code is the system of record.<br>Figma is where we discuss it.</h2>
-    <div class="grid-3" style="margin-top:28px;">
-      <div class="card">
-        <div class="card-label" style="color:var(--accent2);">Foundation</div>
-        <h3>React Aria → ids-core → TDS</h3>
-        <p>One shared a11y and theming primitive stack under every component. No Mantine.</p>
-      </div>
-      <div class="card">
-        <div class="card-label" style="color:var(--accent2);">Documentation</div>
-        <h3>Per-component core.md</h3>
-        <p>Intent, anatomy, tokens, states, a11y, do/don't. Machine-readable.</p>
-      </div>
-      <div class="card">
-        <div class="card-label" style="color:var(--accent2);">Operating model</div>
-        <h3>MCP pulls from code → Figma</h3>
-        <p>Designers scaffold pages on-contract from a prompt + low-fi prototype.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ 04 · PROBLEM ══ -->
-<div class="slide layout-vc" data-section="context">
+<!-- ══ 03 · PROBLEM ══ -->
+<div class="slide layout-vc" data-section="problem">
   <div style="width:100%;">
     <span class="overline red">The problem</span>
-    <h2>Five forces holding the system back</h2>
-    <div style="display:flex;flex-direction:column;gap:0;margin-top:24px;">
-      <div style="display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);">
-        <span style="font-family:'Hepta Slab',serif;font-size:34px;color:var(--red);flex-shrink:0;width:40px;line-height:1;">01</span>
-        <strong style="font-family:'Hepta Slab',serif;font-weight:400;font-size:21px;line-height:1.25;letter-spacing:-0.01em;color:var(--text);flex:0 0 370px;">Third-party lock-in</strong>
-        <span style="font-size:14px;color:var(--text-dim);">Mantine under every component.</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);">
-        <span style="font-family:'Hepta Slab',serif;font-size:34px;color:var(--red);flex-shrink:0;width:40px;line-height:1;">02</span>
-        <strong style="font-family:'Hepta Slab',serif;font-weight:400;font-size:21px;line-height:1.25;letter-spacing:-0.01em;color:var(--text);flex:0 0 370px;">Two sources of truth</strong>
-        <span style="font-size:14px;color:var(--text-dim);">Figma and code drift; neither is canonical.</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);">
-        <span style="font-family:'Hepta Slab',serif;font-size:34px;color:var(--red);flex-shrink:0;width:40px;line-height:1;">03</span>
-        <strong style="font-family:'Hepta Slab',serif;font-weight:400;font-size:21px;line-height:1.25;letter-spacing:-0.01em;color:var(--text);flex:0 0 370px;">Not machine-readable</strong>
-        <span style="font-size:14px;color:var(--text-dim);">No spec an AI can implement from.</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);">
-        <span style="font-family:'Hepta Slab',serif;font-size:34px;color:var(--red);flex-shrink:0;width:40px;line-height:1;">04</span>
-        <strong style="font-family:'Hepta Slab',serif;font-weight:400;font-size:21px;line-height:1.25;letter-spacing:-0.01em;color:var(--text);flex:0 0 370px;">Slow net-new work</strong>
-        <span style="font-size:14px;color:var(--text-dim);">Every component re-litigates the same decisions.</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:24px;padding:16px 0;">
-        <span style="font-family:'Hepta Slab',serif;font-size:34px;color:var(--red);flex-shrink:0;width:40px;line-height:1;">05</span>
-        <strong style="font-family:'Hepta Slab',serif;font-weight:400;font-size:21px;line-height:1.25;letter-spacing:-0.01em;color:var(--text);flex:0 0 370px;">No sanctioned extension path</strong>
-        <span style="font-size:14px;color:var(--text-dim);">No consistent way to extend the system.</span>
+    <h2>Design and code kept drifting apart</h2>
+    <div style="display:flex;gap:48px;margin-top:36px;align-items:center;">
+      <p class="amp-quote">An agent amplifies whatever system you give it. A loose system just produces <span style="color:var(--red);">loose output, faster.</span></p>
+      <div class="symptoms">
+        <div><b>Intent lost in the handoff</b></div>
+        <div><b>Lookalike components</b></div>
+        <div><b>Off-system code in production</b></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ 03 · CONTEXT ══ -->
-<div class="slide slide-grid layout-vc" data-section="solution">
+<!-- ══ 04 · TODAY VS TOMORROW ══ -->
+<div class="slide slide-grid layout-vc" data-section="problem">
   <div style="width:100%;">
-    <span class="overline green">The solution</span>
-    <h2>Full feature set baked in,<br>every component, every time</h2>
-    <div style="display:flex;gap:32px;margin-top:22px;align-items:center;">
-      <div style="flex:0 0 46%;min-width:0;">
-        <video src="images/vis-theme-locale.mp4" autoplay muted loop playsinline style="width:100%;max-height:52vh;height:auto;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;"></video>
-        <div class="card-label" style="color:var(--green);margin-top:10px;">Theme and locale, one switch each</div>
-      </div>
-      <div style="flex:1;min-width:0;display:flex;gap:12px;align-items:stretch;">
-        <div class="card" style="flex:1;min-width:0;">
-          <div class="card-label" style="color:var(--accent);">Tokens + motion</div>
-          <p>Design tokens · density · easing scale · reduced-motion</p>
-        </div>
-        <div class="card" style="flex:1;min-width:0;">
-          <div class="card-label" style="color:var(--accent);">A11y + locale</div>
-          <p>Keyboard nav · ARIA · i18n · skeletons and loaders</p>
-        </div>
-        <div class="card" style="flex:1;min-width:0;">
-          <div class="card-label" style="color:var(--accent);">Documentation</div>
-          <p>core.md per component: intent, anatomy, states, do/don't</p>
-        </div>
-      </div>
+    <span class="overline">Nine steps become four</span>
+    <h2>The designer's process</h2>
+    <div class="tt-label">Today</div>
+    <div class="tt-bar tt-today">
+      <div class="tt-p">Figma library</div><div class="tt-p">Mock</div><div class="tt-b">Prototype</div><div class="tt-g">Share</div><div class="tt-g">Feedback</div><div class="tt-b">Redlines</div><div class="tt-b">Match Storybook</div><div class="tt-b">Rebuild</div><div class="tt-l">Ship</div>
     </div>
+    <div class="tt-label" style="margin-top:28px;">With Lilypad</div>
+    <div class="tt-bar" style="width:44.4%;">
+      <div style="background:#6a4fd8;">Describe</div><div style="background:#3f6fe0;">Built to spec</div><div style="background:#2e9a68;">Share + feedback</div><div style="background:#3dba7e;">Open a PR</div>
+    </div>
+    <p class="subtitle" style="margin-top:26px;max-width:760px;">No redlines, no rebuild. The prototype is already code, so the last step is a pull request an engineer reviews.</p>
   </div>
 </div>
 
-<!-- ══ 06 · MILESTONES ══ -->
-<div class="slide layout-vc" data-section="progress">
+<!-- ══ 06 · ARCHITECTURE (pieces + loop) ══ -->
+<div class="slide slide-grid layout-vc" data-section="harness">
   <div style="width:100%;">
-    <span class="overline">Built so far</span>
-    <h2>The full icon set, in code and searchable</h2>
-    <p class="subtitle" style="margin-top:10px;max-width:820px;">Categorized, searchable, and themed like everything else.</p>
-    <div class="grid-2" style="margin-top:20px;gap:24px;align-items:start;">
-      <div>
-        <img src="images/vis-icons-light.jpg" alt="Icon library in light mode" style="width:100%;max-height:56vh;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;">
-        <div class="card-label" style="color:var(--accent);margin-top:10px;">Light</div>
-      </div>
-      <div>
-        <img src="images/vis-icons-dark.jpg" alt="Icon library in dark mode" style="width:100%;max-height:56vh;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;">
-        <div class="card-label" style="color:var(--accent2);margin-top:10px;">Dark</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ VISUALIZER ══ -->
-<!-- ══ VISUALIZER ══ -->
-<div class="slide" data-section="progress" style="justify-content:center;padding-top:40px;">
-  <div style="width:100%;">
-    <div style="display:flex;gap:36px;align-items:center;">
-      <div style="flex:0 0 32%;min-width:0;">
-        <span class="overline">The visualizer</span>
-        <h2 style="margin-bottom:20px;">The library,<br>running in the browser</h2>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="card">
-            <div class="card-label" style="color:var(--accent);">Real components</div>
-            <p style="margin-top:6px;">Every tile renders the actual compiled React component, imported from src. Nothing here is a mockup.</p>
-          </div>
-          <div class="card">
-            <div class="card-label" style="color:var(--accent);">Browsable structure</div>
-            <p style="margin-top:6px;">Foundations, components, and assets are organized the way the library is, so the docs and the code stay one thing.</p>
-          </div>
-          <div class="card">
-            <div class="card-label" style="color:var(--accent);">Interactive</div>
-            <p style="margin-top:6px;">Every control works. Type in the field, open the dropdown, pick a date.</p>
-          </div>
+    <span class="overline">Architecture</span>
+    <h2>How the pieces fit together</h2>
+    <div class="ar-wrap">
+      <div class="pc-row" style="margin-top:0;">
+        <div class="pc-col">
+          <div class="pc-node"><div class="pc-kicker pc-kic" style="color:var(--accent2);--c:var(--accent2);"><span class="lab-ic pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></span>Builder</div><h3>The agent</h3><p>Any model: Claude, Codex</p></div>
+        </div>
+        <div class="pc-arrow">→</div>
+        <div class="pc-col">
+          <div class="pc-node pc-ctx"><div class="pc-kicker pc-kic" style="color:var(--green);--c:var(--green);"><span class="lab-ic pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>Design context</div><h3>Design hub</h3><p>Tokens, components, docs</p></div>
+          <div class="pc-plus">+</div>
+          <div class="pc-node pc-main"><div class="pc-kicker pc-kic" style="color:var(--accent);--c:var(--accent);"><span class="lab-ic pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Harness</div><h3>Lilypad</h3><p>Rules and checks</p></div>
+          <div class="pc-plus">+</div>
+          <div class="pc-node pc-ctx"><div class="pc-kicker pc-kic" style="color:var(--green);--c:var(--green);"><span class="lab-ic pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Product context</div><h3>Product knowledge</h3><p>Definitions, metrics, docs</p></div>
+        </div>
+        <div class="pc-arrow">→</div>
+        <div class="pc-col">
+          <div class="pc-node"><div class="pc-kicker pc-kic" style="color:var(--amber);--c:var(--amber);"><span class="lab-ic pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>Evals</div><h3>Checks</h3><p>Gates and scored evals</p></div>
+        </div>
+        <div class="pc-arrow">→</div>
+        <div class="pc-col">
+          <div class="pc-node"><div class="pc-kicker pc-kic" style="color:var(--magenta);--c:var(--magenta);"><span class="lab-ic pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Output</div><h3>Prototype</h3><p>Real code, feedback-ready</p></div>
+        </div>
+        <div class="pc-arrow">→</div>
+        <div class="pc-col">
+          <div class="pc-node" style="border-color:rgba(61,186,126,0.55);"><div class="pc-kicker pc-kic" style="color:var(--green);--c:var(--green);"><span class="lab-ic pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>Ship</div><h3>Production</h3><p>Ships via PR review</p></div>
         </div>
       </div>
-      <div style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center;">
-        <img src="images/vis-fullpage.jpg" alt="LilyPad visualizer full page" style="width:auto;max-width:100%;height:auto;max-height:74vh;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;">
-      </div>
+      <div class="ar-return"><span>Decisions and feedback become new context</span></div>
     </div>
   </div>
 </div>
 
-<!-- ══ THEMING + LOCALE ══ -->
-<!-- ══ COMPONENT CLIPS ══ -->
-<div class="slide layout-vc" data-section="progress">
+<!-- ══ 07 · INSIDE THE HARNESS ══ -->
+<div class="slide layout-vc" data-section="harness">
   <div style="width:100%;">
-    <span class="overline">From atoms to organisms</span>
-    <h2>Everything runs live</h2>
-    <div class="grid-2" style="margin-top:22px;gap:26px;align-items:start;">
-      <div>
-        <video src="images/vis-component-1.mp4" autoplay muted loop playsinline style="width:100%;max-height:58vh;height:auto;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;"></video>
-        <div class="card-label" style="color:var(--accent);margin-top:10px;">Atoms and form controls</div>
+    <span class="overline">How it works</span>
+    <h2>What's inside the harness</h2>
+    <div style="display:flex;gap:20px;margin-top:26px;align-items:stretch;">
+      <div class="code-card cc-big" style="flex:0 0 42%;margin-top:0;">
+        <div class="code-head">build-on-lilypad / skill.md</div>
+        <div><b>## Ask</b> fidelity, scope, brief and content</div>
+        <div><b>## Sketch</b> from real components, approved first</div>
+        <div><b>## Check</b> read the docs, every part exists</div>
+        <div><b>## Build</b> about 80% from reusable parts</div>
+        <div><b>## Gate</b> no hard-coded values or wrong fonts</div>
+        <div><b>## Hand off</b> browser check, log, open a PR</div>
       </div>
-      <div>
-        <video src="images/vis-component-2.mp4" autoplay muted loop playsinline style="width:100%;max-height:58vh;height:auto;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;"></video>
-        <div class="card-label" style="color:var(--accent2);margin-top:10px;">Complex components</div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;">
+        <div class="card hx-card"><div class="card-label" style="color:var(--accent);">It asks for intent</div><h3>"Low-fi, mid-range or production-ready?"</h3></div>
+        <div class="card hx-card"><div class="card-label" style="color:var(--accent2);">Every option is a real part</div><h3>Nothing invented</h3></div>
+        <div class="card hx-card"><div class="card-label" style="color:var(--magenta);">It surfaces conflicts</div><h3>The designer makes the call</h3></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ THEMING + LOCALE STILLS ══ -->
-<div class="slide layout-vc" data-section="progress">
+<!-- ══ 07b · IN ACTION ══ -->
+<div class="slide layout-vc" data-section="harness">
   <div style="width:100%;">
-    <span class="overline">Theming and locale</span>
-    <h2>Same components, every context</h2>
-    <p class="subtitle" style="margin-top:10px;max-width:860px;">Light and dark, English, Spanish and French. One switch each, no forks.</p>
-    <div class="grid-3" style="margin-top:22px;gap:22px;align-items:start;">
-      <div>
-        <img src="images/vis-forms-light.jpg" alt="Forms in light mode, English" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;">
-        <div class="card-label" style="color:var(--accent);margin-top:10px;">Light &middot; English</div>
+    <span class="overline green">Lilypad in action</span>
+    <h2>From a prompt to a working page</h2>
+    <div style="display:flex;gap:28px;margin-top:20px;align-items:stretch;">
+      <div style="flex:0 0 68%;min-width:0;display:flex;align-items:center;">
+        <video src="images/lilypad-web-demo.mp4?v=3" muted playsinline controls preload="metadata" class="media demo-video" style="max-height:58vh;object-fit:contain;background:#000;"></video>
       </div>
-      <div>
-        <img src="images/vis-forms-es.jpg" alt="Forms in dark mode, Spanish" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;">
-        <div class="card-label" style="color:var(--accent2);margin-top:10px;">Dark &middot; Spanish</div>
-      </div>
-      <div>
-        <img src="images/vis-forms-fr-light.jpg" alt="Forms in light mode, French" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;">
-        <div class="card-label" style="color:var(--green);margin-top:10px;">Light &middot; French</div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;">
+        <div class="card hx-card hx-sm"><span class="tile-ic" style="--c:var(--accent2);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="card-label" style="color:var(--accent2);">Asks</div><h3>Fidelity, content, name</h3></div>
+        <div class="card hx-card hx-sm"><span class="tile-ic" style="--c:var(--accent);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><div class="card-label" style="color:var(--accent);">Plans</div><h3>A checklist you approve</h3></div>
+        <div class="card hx-card hx-sm"><span class="tile-ic" style="--c:var(--amber);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div class="card-label" style="color:var(--amber);">Builds and checks</div><h3>Gates, then a browser check</h3></div>
+        <div class="card hx-card hx-sm"><span class="tile-ic" style="--c:var(--green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><div class="card-label" style="color:var(--green);">Ships</div><h3>A working page, ready for a PR</h3></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ COMPONENT DETAIL ══ -->
-<div class="slide layout-vc" data-section="progress">
+<!-- ══ 08 · THREE FLAVORS ══ -->
+<div class="slide slide-grid layout-vc" data-section="harness">
   <div style="width:100%;">
-    <span class="overline">Component detail</span>
-    <h2>Theming holds at the component level</h2>
-    <p class="subtitle" style="margin-top:12px;max-width:820px;">One Alert component, every status and every theme, driven entirely by tokens.</p>
-    <div style="display:flex;gap:34px;margin-top:20px;align-items:flex-start;justify-content:center;">
-      <div style="flex:0 0 auto;max-width:26%;">
-        <img src="images/vis-alert-fr.jpg" alt="Alert component in light mode, French" style="width:auto;max-width:100%;height:auto;max-height:58vh;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;">
-        <div class="card-label" style="color:var(--accent);margin-top:10px;">Light &middot; French</div>
+    <span class="overline">Three flavors</span>
+    <h2>One harness, three design systems</h2>
+    <p class="subtitle" style="margin-top:12px;max-width:820px;">Built to work on any design system. Proven on three of ours so far.</p>
+    <div class="grid-3 ds-tiles" style="margin-top:28px;">
+      <div class="card">
+        <div class="ds-top"><span class="tile-ic" style="--c:var(--green);margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><span class="tag green">In production today</span></div>
+        <h3>Consumer iOS</h3>
+        <p>Native app components, previewed in the iOS simulator</p>
       </div>
-      <div style="flex:0 0 auto;max-width:26%;">
-        <img src="images/vis-alert-dark.jpg" alt="Alert component in dark mode, English" style="width:auto;max-width:100%;height:auto;max-height:58vh;border-radius:12px;border:1px solid rgba(255,255,255,0.10);box-shadow:0 18px 48px rgba(0,0,0,0.42);display:block;">
-        <div class="card-label" style="color:var(--accent2);margin-top:10px;">Dark &middot; English</div>
+      <div class="card">
+        <div class="ds-top"><span class="tile-ic" style="--c:var(--green);margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span class="tag green">In production today</span></div>
+        <h3>Pro Tools</h3>
+        <p>Enterprise system for our internal web tools</p>
       </div>
-      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;padding-top:4px;">
-        <div class="card">
-          <div class="card-label" style="color:var(--accent);">Status is a token, not a color</div>
-          <p style="margin-top:6px;">Info, success, warning, AI and error each map to semantic tokens, so both themes resolve from the same definition.</p>
-        </div>
-        <div class="card">
-          <div class="card-label" style="color:var(--accent);">Behavior travels with it</div>
-          <p style="margin-top:6px;">Actions, dismissal and AI provenance are part of the component contract, not something each team rebuilds.</p>
-        </div>
+      <div class="card">
+        <div class="ds-top"><span class="tile-ic" style="--c:var(--accent2);margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span class="tag purple">Made with Lilypad</span></div>
+        <h3>TDS-AI</h3>
+        <p>Built by Lilypad, set to replace Pro Tools</p>
       </div>
     </div>
   </div>
 </div>
 
-
-<!-- ══ 07 · GOAL ══ -->
-<div class="slide layout-vc" data-section="progress">
+<!-- ══ 10 · TDS-AI ══ -->
+<div class="slide layout-vc" data-section="harness">
   <div style="width:100%;">
-    <span class="overline amber">The goal</span>
-    <h2>What we're hoping to achieve</h2>
-    <p class="subtitle" style="margin-top:10px;max-width:860px;">One outcome for each of the four forces holding the system back.</p>
-    <div style="display:flex;gap:16px;margin-top:24px;align-items:stretch;">
-      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 20px;border-color:rgba(124,90,245,0.28);">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(124,90,245,0.12);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div>
-        <h3 style="font-size:17px;">One source of truth</h3>
-        <p style="margin-top:auto;">Code drives Figma via MCP</p>
+    <span class="overline purple">Secondary use · how TDS-AI was made</span>
+    <h2>When the system needs new parts</h2>
+    <p class="subtitle" style="max-width:820px;">Lilypad rebuilt our tooling design system from scratch, on React Aria with our own accessibility and theming layer.</p>
+    <div style="display:flex;gap:16px;margin-top:26px;align-items:stretch;">
+      <div style="flex:0 0 50%;min-width:0;display:flex;">
+        <img src="images/tds-ai-button-states.gif?v=2" alt="One TDS-AI button cycling through hover, French, Spanish and dark mode" class="media" style="display:block;width:100%;height:100%;object-fit:cover;margin:0;">
       </div>
-      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 20px;border-color:rgba(61,186,126,0.28);">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(61,186,126,0.12);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-        <h3 style="font-size:17px;">AI-implementable</h3>
-        <p style="margin-top:auto;">From core.md alone</p>
-      </div>
-      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 20px;border-color:rgba(245,166,35,0.28);">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(245,166,35,0.12);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-        <h3 style="font-size:17px;">Net-new in hours</h3>
-        <p style="margin-top:auto;">Not days</p>
-      </div>
-      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 20px;border-color:rgba(197,90,245,0.28);">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(197,90,245,0.12);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--magenta)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
-        <h3 style="font-size:17px;">Extensible</h3>
-        <p style="margin-top:auto;">The process lives in context files</p>
+      <div class="stat-tiles" style="grid-template-rows:1fr 1fr;">
+        <div class="stat-tile" style="--c:79,128,245;"><div class="st-num">110</div><div class="st-label">Components, each with a contract</div></div>
+        <div class="stat-tile" style="--c:124,90,245;"><div class="st-num">2</div><div class="st-label">Themes, light and dark</div></div>
+        <div class="stat-tile" style="--c:197,90,245;"><div class="st-num">9</div><div class="st-label">Token modules</div></div>
+        <div class="stat-tile" style="--c:61,186,126;"><div class="st-num">3</div><div class="st-label">Languages per component</div></div>
       </div>
     </div>
+    <div class="card-label" style="color:var(--green);margin-top:12px;">One button: every state from tokens, none built by hand</div>
   </div>
 </div>
 
-<!-- ══ 08 · SUCCESS MEASURES ══ -->
-<div class="slide slide-grid layout-vc" data-section="progress">
+<!-- ══ 09 · CONTRACT ══ -->
+<div class="slide layout-vc" data-section="harness">
   <div style="width:100%;">
-    <span class="overline green">Success measures</span>
-    <h2>How we'll know it worked</h2>
-    <div style="margin-top:26px;padding:22px 26px;border-radius:18px;background:linear-gradient(rgba(79,128,245,0.07),rgba(79,128,245,0.07)),linear-gradient(170deg,var(--bg2),var(--bg));border:1.5px solid rgba(79,128,245,0.28);">
-      <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">The test</div>
-      <div style="display:flex;gap:14px;align-items:baseline;">
-        <div style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:46px;color:var(--accent);line-height:1;flex:0 0 auto;">2</div>
-        <h3 style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:19px;line-height:1.65;flex:0 0 auto;">Real projects with Platform leads</h3>
-        <div style="width:1px;align-self:stretch;background:var(--line);flex-shrink:0;margin:0 10px;"></div>
-        <p style="font-size:14px;color:var(--text-dim);line-height:1.65;flex:1;min-width:0;">The measure: <strong style="color:var(--text);">scaffold accuracy</strong>. How closely AI output matches intent and the component contract.</p>
+    <span class="overline purple">Inside TDS-AI · built with Lilypad</span>
+    <h2>Every component ships with a manual for the agent</h2>
+    <div style="display:flex;gap:20px;margin-top:26px;align-items:stretch;">
+      <div class="code-card cc-big" style="flex:0 0 42%;margin-top:0;">
+        <div class="code-head">button / core.md</div>
+        <div><b>## Intent</b> when to use it, and when not to</div>
+        <div><b>## Anatomy</b> parts and slots</div>
+        <div><b>## Tokens</b> every value it may use</div>
+        <div><b>## States</b> hover, focus, disabled, loading</div>
+        <div><b>## A11y</b> roles, keyboard, focus order</div>
+        <div><b>## Do / Don't</b> the judgment calls</div>
       </div>
-    </div>
-    <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin:24px 0 10px;">Supporting signals</div>
-    <div style="display:flex;gap:14px;align-items:stretch;">
-      <div class="card" style="flex:1;min-width:0;display:flex;gap:11px;align-items:flex-start;padding:18px 20px;">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0;margin-top:6px;"></div>
-        <span style="font-size:14px;color:var(--text);line-height:1.55;">Net-new components built on-system, at the full quality bar</span>
-      </div>
-      <div class="card" style="flex:1;min-width:0;display:flex;gap:11px;align-items:flex-start;padding:18px 20px;">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0;margin-top:6px;"></div>
-        <span style="font-size:14px;color:var(--text);line-height:1.55;">Code &rarr; Figma round-trip works via MCP</span>
-      </div>
-      <div class="card" style="flex:1;min-width:0;display:flex;gap:11px;align-items:flex-start;padding:18px 20px;">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0;margin-top:6px;"></div>
-        <span style="font-size:14px;color:var(--text);line-height:1.55;">A new designer can scaffold from context files alone</span>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;justify-content:space-between;">
+        <div class="card hx-card"><div class="card-label" style="color:var(--accent);">Ships with the code</div><h3>Lives in the package</h3></div>
+        <div class="card hx-card"><div class="card-label" style="color:var(--accent2);">Deterministic first</div><h3>Agent only does the last mile</h3></div>
+        <div class="card hx-card"><div class="card-label" style="color:var(--green);">Written by Lilypad</div><h3>Every new component gets one</h3></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ 09 · NEXT STEPS ══ -->
-<div class="slide layout-vc" data-section="next">
+<!-- ══ 11 · ROLES ══ -->
+<div class="slide layout-vc" data-section="collab">
   <div style="width:100%;">
-    <span class="overline purple">What's next</span>
-    <h2>Four steps to the pilot</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;">
-      <div class="card" style="display:flex;gap:20px;align-items:flex-start;padding:24px 26px;border-color:rgba(79,128,245,0.28);">
-        <div style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:38px;color:var(--accent);line-height:1;flex-shrink:0;">01</div>
-        <div style="min-width:0;">
-          <h3 style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:21px;line-height:1.25;">Finish the library rebuild</h3>
-          <p style="font-size:14px;color:var(--text-dim);margin-top:7px;line-height:1.6;">Clear the last Mantine holdouts</p>
-        </div>
+    <span class="overline">The new product development lifecycle</span>
+    <h2>How other roles use it</h2>
+    <div class="uc-list">
+      <div class="uc-row" style="--c:var(--accent2);"><div class="uc-who"><span class="uc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><div><div class="card-label" style="color:var(--accent2);">Product manager</div><h3>Idea to buy-in</h3></div></div><div class="uc-flow">Brief<i>→</i>Prototype<i>→</i>Share<i>→</i>Pick a direction<i>→</i>Hand to design</div></div>
+      <div class="uc-row" style="--c:var(--green);"><div class="uc-who"><span class="uc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><div><div class="card-label" style="color:var(--green);">Engineer</div><h3>Prototype to production</h3></div></div><div class="uc-flow">Open the code<i>→</i>Preview<i>→</i>Apply tweaks<i>→</i>Approve the PR</div></div>
+      <div class="uc-row" style="--c:var(--magenta);"><div class="uc-who"><span class="uc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><div><div class="card-label" style="color:var(--magenta);">Content designer</div><h3>Copy in context</h3></div></div><div class="uc-flow">Open the prototype<i>→</i>Leave copy notes<i>→</i>Agent applies them</div></div>
+      <div class="uc-row" style="--c:var(--amber);"><div class="uc-who"><span class="uc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><div><div class="card-label" style="color:var(--amber);">UX researcher</div><h3>Test at real fidelity</h3></div></div><div class="uc-flow">Live link<i>→</i>Run sessions<i>→</i>Accept what's validated</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 12 · CONTRIBUTION MODEL ══ -->
+<div class="slide layout-vc" data-section="collab">
+  <div style="width:100%;">
+    <span class="overline green">Review process</span>
+    <h2>Everything goes through review</h2>
+    <div class="grid-2 rv-cols" style="margin-top:28px;">
+      <div class="card" style="--c:var(--green);">
+        <h3>Prototypes become pull requests</h3>
+        <ul class="rv-list">
+          <li>CI checks</li>
+          <li>AI review</li>
+          <li>Engineer review</li>
+        </ul>
+        <div class="rv-end">Approved: merged and released</div>
       </div>
-      <div class="card" style="display:flex;gap:20px;align-items:flex-start;padding:24px 26px;border-color:rgba(124,90,245,0.28);">
-        <div style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:38px;color:var(--accent2);line-height:1;flex-shrink:0;">02</div>
-        <div style="min-width:0;">
-          <h3 style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:21px;line-height:1.25;">Build templates</h3>
-          <p style="font-size:14px;color:var(--text-dim);margin-top:7px;line-height:1.6;">Layout rules for coherent pages</p>
-        </div>
-      </div>
-      <div class="card" style="display:flex;gap:20px;align-items:flex-start;padding:24px 26px;border-color:rgba(61,186,126,0.28);">
-        <div style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:38px;color:var(--green);line-height:1;flex-shrink:0;">03</div>
-        <div style="min-width:0;">
-          <h3 style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:21px;line-height:1.25;">Run the pilot</h3>
-          <p style="font-size:14px;color:var(--text-dim);margin-top:7px;line-height:1.6;">Two real Platform projects, end to end</p>
-        </div>
-      </div>
-      <div class="card" style="display:flex;gap:20px;align-items:flex-start;padding:24px 26px;border-color:rgba(245,166,35,0.28);">
-        <div style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:38px;color:var(--amber);line-height:1;flex-shrink:0;">04</div>
-        <div style="min-width:0;">
-          <h3 style="font-family:'Hepta Slab',serif;font-weight:400;letter-spacing:-0.01em;font-size:21px;line-height:1.25;">Measure and iterate</h3>
-          <p style="font-size:14px;color:var(--text-dim);margin-top:7px;line-height:1.6;">Accuracy results feed the next contract version</p>
-        </div>
+      <div class="card" style="--c:var(--accent);">
+        <h3>Components start in a shared library</h3>
+        <ul class="rv-list">
+          <li>Built from a designer's spec</li>
+          <li>Used in real prototypes</li>
+          <li>Reviewed by the system team</li>
+        </ul>
+        <div class="rv-end">Approved: graduates to the main library</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ QUESTIONS ══ -->
-<div class="slide slide-center slide-light" data-section="next" style="overflow:hidden;">
+<!-- ══ 13 · PROOF + EVALS ══ -->
+<div class="slide layout-vc" data-section="results">
+  <div style="width:100%;">
+    <span class="overline green">Proof</span>
+    <h2>The first builder outside the team</h2>
+    <div class="ba-row">
+      <figure class="ba-frame ba-before"><img src="images/proof-before.jpg" alt="Before: an off-system PM mock" onerror="this.remove()"><figcaption><span class="mock-pill red">Before</span>A PM's prototype, made without Lilypad</figcaption></figure>
+      <div class="ba-arrow">→</div>
+      <figure class="ba-frame ba-after"><img src="images/proof-after.jpg" alt="After: a working control panel on TDS-AI" onerror="this.remove()"><figcaption><span class="mock-pill green">After</span>A working control panel on TDS-AI</figcaption></figure>
+    </div>
+    <div class="grid-3" style="margin-top:18px;">
+      <div class="card hx-card hx-pf"><span class="tile-ic" style="--c:var(--green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="card-label" style="color:var(--green);">In their words</div><h3>"Overall, this was super easy."</h3><div class="hx-attr">Madeleine, Design Manager</div></div>
+      <div class="card hx-card hx-pf"><span class="tile-ic" style="--c:var(--accent);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span><div class="card-label" style="color:var(--accent);">On-system quality</div><h3>80 to 90% of each screen</h3></div>
+      <div class="card hx-card hx-pf"><span class="tile-ic" style="--c:var(--amber);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><div class="card-label" style="color:var(--amber);">Next measure of success</div><h3>3 tiger teams adopting</h3></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 14 · HONEST GAPS ══ -->
+<div class="slide layout-vc" data-section="results">
+  <div style="width:100%;">
+    <span class="overline red">What isn't solved yet</span>
+    <h2>Each open problem has a plan</h2>
+    <div class="grid-3 gp-tiles" style="margin-top:28px;">
+      <div class="card"><span class="tile-ic" style="--c:var(--red);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><div class="card-label" style="color:var(--red);">Production bar</div><h3>Hardening and tests</h3><div class="gap-plan"><b>Plan</b>Scored evals and a measured quality bar</div></div>
+      <div class="card"><span class="tile-ic" style="--c:var(--red);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></span><div class="card-label" style="color:var(--red);">Path to production</div><h3>Sandbox to shipped code</h3><div class="gap-plan"><b>Plan</b>Funded, and top priority for Q1</div></div>
+      <div class="card"><span class="tile-ic" style="--c:var(--amber);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg></span><div class="card-label" style="color:var(--amber);">Promotion</div><h3>Shared to official</h3><div class="gap-plan"><b>Plan</b>A promotion path with guardrails</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 15 · NOW / NEXT ══ -->
+<div class="slide layout-vc" data-section="results">
+  <div style="width:100%;">
+    <span class="overline purple">Recap</span>
+    <h2>Where Lilypad stands</h2>
+    <div class="nn-grid nn-big" style="grid-template-columns:1fr 1fr;">
+      <div class="nn-col now"><div class="nn-head">Today</div><ul><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Any agent, three design systems</span></li><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>Prompt to production-grade code</span></li><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></span><span>Every prototype code-reviewed</span></li><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span><span>110 components with manuals</span></li><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>80 to 90% on-system</span></li></ul></div>
+      <div class="nn-col next"><div class="nn-head">Next</div><ul><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span>One-click sharing</span></li><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Feedback the agent applies</span></li><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span><span>The rebrand in TDS-AI</span></li><li><span class="nn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg></span><span>Live-edit canvas <span class="mock-pill" style="margin-left:8px;vertical-align:3px;">Reach goal</span></span></li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 16 · CLOSE ══ -->
+<div class="slide slide-center slide-light" data-section="results" style="overflow:hidden;">
   <div style="position:absolute;top:10%;right:4%;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(79,128,245,0.18) 0%,transparent 70%);animation:coverGlowPulse 6s ease-in-out infinite;pointer-events:none;z-index:0;"></div>
-  <div style="max-width:640px; position:relative; z-index:1; display:flex; flex-direction:column; align-items:center;">
-    <span class="overline" style="margin-bottom:22px;">Thank you</span>
-    <h1 style="font-size:clamp(52px,7.4vw,96px);"><span class="grad">Questions</span></h1>
+  <div style="max-width:760px; position:relative; z-index:1; display:flex; flex-direction:column; align-items:center;">
+    <span class="overline" style="margin-bottom:22px;">The goal</span>
+    <h2 style="font-size:clamp(30px,3.6vw,52px);">Make great design the <span class="grad">default</span>, for every team and every agent.</h2>
     <div class="divider" style="margin:28px auto;"></div>
-    <p style="margin-top:30px; font-size:14px; font-weight:400; letter-spacing:0.04em; color:var(--faint);">dariofidanza.com</p>
-    <div style="margin-top:40px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; align-items:center; color:var(--faint);">
-      <span style="font-size:22px;display:inline-block;animation:spinSlow 9s linear infinite;">✦</span>
-      <span style="font-size:22px;display:inline-block;animation:spinSlow 14s linear infinite reverse;">⬡</span>
-      <span style="font-size:22px;display:inline-block;animation:spinSlow 6s linear infinite;">◈</span>
-    </div>
+    <h1 style="font-size:clamp(40px,5vw,68px);"><span class="grad">Questions</span></h1>
+    <p style="margin-top:26px; font-size:14px; font-weight:400; letter-spacing:0.04em; color:var(--faint);">dariofidanza.com</p>
   </div>
 </div>
 
@@ -830,14 +945,14 @@ html.presenter-mode #presenter-ui { display:flex; }
 
 <div id="tds-nav-hint" class="hint" style="display:none"></div>
 
-<script id="deck-notes-data" type="application/json">["This is a current project I am working on right now.\n\nThe goal is to create and test a new design system that AI-legible.\n\nThe stack would be using Reach Aria headless (unstyle) code for every component, get it styled through ids-core to TDS, and add a core.md contract to each that can be read back by ai on intent and usage.\n\nAI readiness is a company priority this year, and this pilot is the design-system expression of it.", "So this work project started with an Idea I had during a long weekend. \n\nI kept readying about designers on socials saying Claude was amazing for design systems, but the experience I had with TDS at work was very sloppy. \nClaude couldn't create mocks based on our figma components.\n\nTinyRoots was a personal side project, a product idea I was excited about. Very shortly, a tool to search for Emotional regulation techniques for children that adults could do with them. \n\nI used it as the test case because the stakes were low. \n\nI started from scratch with disciplined version: spec first, tokens, components, wireframes, then pages for web and for iOS. \n\nI ended up with a library of 27 components in react. 12 feature pages, and only using claude code and cowork\n\nWith this very organized documented foundation, the AI was building the pages correctly directly from the code.", "So how did I turn this idea into a real project?:\n\nThat Monday, I showed my team what I have done. I built a design system and TinyRoots the tool, \n\nI walked the team through the process itself, the spec discipline, the cascade of changes on the system and how they rippled through the product,\nAnd I had the buy in.\n\nSo I drafted a POV doc, I called it: 'Is the Source of Truth Moving from Design to Code?', laid out my case and the document is what earned the deeper look and a project plan.\n\nI socialized the plan with the Director of Product and the AI Readiness lead. Resources approved. \n\nAnd currently I'm at the helm building the new system, and I have to supporting engineers advising, one on the eval layer (how we test quality) and one on the doc template format (how we are gonna build the core.md for each component structure).\n\nSo let me back up and give you the argument that doc made.", "This is that argument, and it is the foundation for everything after it. \n\nThe truth is that we have been calling Figma the source of truth, but in reality it never was. \n\nCode is a duplication of a picture but the picture can't fully express logic, states, data, or behavior, so every handoff has been lossy.\n\nEngineers always reverse-engineer what we meant and the file drifts from the build. How many hours do we spend as designers correcting and doing visual QA to get the production code just right?\n\nIntent is what it should be: lo-fi, UX flows, goals, taste. As designers we will continue to define that.\n\nBut in this new model the context contract makes intent precise enough that agents can build from it and code becomes the single source of truth: tokens, specs, rules, enforced. \n\nBecause ultimately code is what ships and what users experience.\n\nFigma can stays in the picture as discussion or feedback layer. The agents render into it.\n\nThis reframe applies beyond the system. It foundational changes how designers work in the company.", "So as I hinted earlier, the new library is pure React Aria, which comes with built in accessibility, and I built the styling and API we need on top of it. \n\n\ncore.md is the novel part: a structured markdown file an AI agent can parse. Intent, anatomy, token map, state matrix, a11y requirements, do and don't. It is the spec the agent builds from.\n\nThis is optional, the figma MCP layer can render code back into Figma, or the visualization layer can simply be the browser, either way works.", "What really drove this pilot I think is the problems we've been facing with our current system.\nWe are locked in to a different stack library that doesn't support our IDS-core styling layer. \n\nFigma and code have been drifting. I have way more components designed that I have eng to develop them.\n\nThe most important one: machine readability, is the crux. A machine needs a contract to build from, and md files is by far the best language that the AI can read. Better than figma.\n\nWe also accumulated some design and tech debt in the sense that a lot of net-new functionality is costly to build in the current state. \n\nBut in the new system we can build out theming, locale, accessibility, motion, calculated colors very cheaply. And designers have no bottle necks when they need to extend the system when it lacks something.", "The baked-in requirements are what make this system trustworthy. Tokens, atomics and Components and document contracts are structural foundations. \n\nThe change is that designers can scaffold a full page from a prompt or a low-fi sketch, inside the guardrails of the system.\n\nBreaking away is possible by creating a new component spec.\n\nThe clip on the left is the visualizer on browser with the functionality built it: dark to light in this case, then languages tokens applying locale.", "Some nice to haves that we can build in are the full icon set, in code, categorized and searchable, and themed like everything else.\n\nThat search ability is important for the agents as well as for a designer.", "The HTML visualizer is a browsable layer over the library itself, running the real compiled components straight from src.\n\nConsumers can interact with each component, test them, try them, etc.", "Two clips from the real visualizer.\n\nEvery component control works just like it would be in production", "Here you can see the same form controls, with wired theming, and locale tokens, that change the language and the colors of all the inputs.\n\nLocale support catches layout problems early, since Spanish and French strings run longer than English usually.", "Zooming into an Alert component, five severity ratings, two themes, and different languages.", "one source of truth in code, AI-first with core.md powering machine readability, \nNet new components in hours-not-days, and extensible and flexible, giving designers more freedom to innovate.", "I am sourcing two real projects. I am going to test for scaffold accuracy and how much did the engineer have to fix after the agent built it\n\nI am also going to test the code to Figma round-trip and test designers scaffolding from prompt or lo-fi wireframes.", "Steps 1 is in progress, I am rebuilding the library, with all the bells and whistles you saw.\n\nStep 2, will be building page templates, those are product specific layouts that will also serve as guardrails.\n\n3 is the actual project tests.\n\nMeasure and iterate on the component contracts.", ""]</script>
+<script id="deck-notes-data" type="application/json">["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]</script>
 
 <script>
 
 const slides = Array.from(document.querySelectorAll('.slide'));
 const total = slides.length;
 let current = 0;
-const sections = { origin: 0, context: 4, solution: 6, progress: 7, next: 14 };
+const sections = { origin: 0, problem: 3, harness: 5, collab: 11, results: 13 };
 
 let _notes = [];
 try {
@@ -984,7 +1099,7 @@ updateNav();
   <div class="p-projects">
     <button class="p-project-btn" data-href="../intro/index.html">Intro</button>
     <button class="p-project-btn" data-href="../tooling-ds/index.html">Tooling DS</button>
-    <button class="p-project-btn p-project-btn--active">AI-Native Pilot</button>
+    <button class="p-project-btn p-project-btn--active">AI-Native DS</button>
     <button class="p-project-btn" data-href="../orders-dashboard/index.html">Orders Dashboard</button>
     <button class="p-project-btn" data-href="../northstar/index.html">Shopper Northstar</button>
   </div>
